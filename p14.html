@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotus Gold 24K - الفخامة والرقي</title>
+    
+    <meta property="og:title" content="The Spark of Elegance – Shine Like Never Before">
+    <meta property="og:description" content="خاتم فاخر من Lotus Gold بتصميم أنيق وبريق يخطف الأنظار">
+    <meta property="og:image" content="https://example.com/g1.png">
+    <meta property="og:url" content="https://example.com/product.html">
+    <meta property="og:type" content="product">
+
+    <style>
+        /* ================== الستايل العام ================== */
+        * { box-sizing:border-box; margin:0; padding:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background:#f9f9f9; color:#333; line-height: 1.6; }
+
+        /* ================== الهيدر واللوجو ================== */
+        header.site-header {
+            background: #ffffff;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            border-bottom: 3px solid #D4AF37;
+        }
+        header.site-header a.logo img {
+            width: 120px;
+            object-fit: contain;
+        }
+
+        h1 { text-align:center; margin:30px 0; font-size: 28px; color: #1a1a1a; }
+        h1 span { color: #D4AF37; }
+
+        /* ================== الحاوية الرئيسية ================== */
+        .container { max-width:1000px; margin:auto; padding:20px 15px 40px; }
+
+        /* ================== عرض المنتج (صورة وفيديو) ================== */
+        .product-view {
+            background:#fff;
+            border-radius:20px;
+            padding:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom:40px;
+        }
+
+        .main-display {
+            width: 100%;
+            height: 450px;
+            background: #fff;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+        }
+
+        .main-display img, .main-display video {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;
+        }
+
+        .main-display img.active, .main-display video.active {
+            display: block;
+        }
+
+        /* ================== أزرار التواصل والمشاركة ================== */
+        .action-buttons { display: flex; gap: 10px; margin-bottom: 20px; }
+
+        .whatsapp-button {
+            flex: 3;
+            display:flex; align-items: center; justify-content: center; gap: 8px;
+            background:#25D366; color:#fff; padding:14px;
+            border-radius:12px; font-weight:bold; text-decoration:none;
+            transition:0.3s;
+        }
+        .share-button {
+            flex: 1;
+            background:#f0f0f0; color:#333; border:none;
+            border-radius:12px; cursor:pointer; font-weight:bold;
+            transition: 0.3s;
+        }
+        .whatsapp-button:hover { background:#1ebe57; transform: translateY(-2px); }
+        .share-button:hover { background:#e0e0e0; }
+
+        /* ================== الصور المصغرات ================== */
+        .thumbnails { display:flex; gap:12px; margin-bottom:20px; justify-content:center; flex-wrap: wrap; }
+        .thumbnail {
+            width:70px; height:70px; border-radius:10px;
+            overflow:hidden; cursor:pointer; border:2px solid #eee; transition:0.3s;
+            position: relative;
+        }
+        .thumbnail img { width:100%; height:100%; object-fit:cover; }
+
+        .thumbnail.is-video::after {
+            content: '▶';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px;
+        }
+
+        .thumbnail.active { border-color:#D4AF37; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+
+        /* ================== معلومات المنتج ================== */
+        .product-info h1 { font-size:24px; color:#1a1a1a; margin-bottom:10px; text-align: center; }
+        .product-info .price { color:#D4AF37; font-size:26px; font-weight:bold; margin-bottom:15px; text-align: center;}
+        .product-info p { color:#666; font-size:15px; text-align: center; }
+
+        /* ================== قسم الكروت (ثابت HTML) ================== */
+        .section-title { text-align:right; margin:40px 0 20px; font-size:22px; position:relative; padding-right:15px; }
+        .section-title::before { content:''; position:absolute; right:0; top:20%; height:60%; width:4px; background:#D4AF37; }
+
+        .products {
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap:20px;
+        }
+
+        .card {
+            background:#fff; border-radius:15px; overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,0.05); transition:0.4s;
+            border: 1px solid #f0f0f0;
+            text-decoration: none;
+            color: inherit;
+        }
+        .card:hover { transform:translateY(-8px); box-shadow:0 12px 25px rgba(0,0,0,0.1); }
+        .card img { width:100%; height:180px; object-fit:cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.1); }
+
+        .card-content { padding:15px; text-align:center; }
+        .card-content h3 { font-size:15px; margin-bottom:8px; color: #333; }
+        .card-content .price { color:#D4AF37; font-weight:bold; margin-bottom:12px; }
+
+        .button-view { 
+            display:block; background:#1a1a1a; color:#fff; padding:8px; 
+            border-radius:8px; text-decoration:none; font-size:13px;
+            transition: 0.3s;
+        }
+        .button-view:hover { background: #D4AF37; }
+
+        /* ================== الفوتر ================== */
+        footer {
+            background:#111; color:#ccc; text-align:center; padding:40px 15px; border-top: 4px solid #D4AF37;
+        }
+        footer h3 { color:#D4AF37; margin-bottom:15px; }
+        .contact-info { font-size:15px; margin-bottom:20px; color: #aaa; }
+        .social { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .social a {
+            padding:10px 15px; background:#222; color:#fff; border-radius:8px;
+            text-decoration:none; font-size:13px; border: 1px solid #333; transition: .3s;
+        }
+        .social a:hover { background:#D4AF37; color: #000; }
+
+        /* ================== استجابة الموبايل ================== */
+        @media(max-width:480px){
+            .main-display { height:320px; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="logo">
+    <img src="./logo.png" alt="Lotus Gold">
+    </a>
+</header>
+
+<div class="container">
+    <div class="product-view">
+        <div class="main-display">
+            <img id="mainImg" src="./14.jpg" class="active" alt="Product">
+            <video id="mainVideo" controls>
+                <source src="" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+
+        <div class="thumbnails">
+            <div class="thumbnail active" onclick="showMedia('img', './14.jpg', this)">
+                <img src="./14.jpg">
+        </div>
+
+        <div class="product-info">
+            <h1>Nike Air Force  green & white</h1>
+            <div class="price">$7,500</div>
+            
+          <div class="action-buttons">
+               <a 
+  href="https://wa.me/201507372490?text=Hello,%20I%20would%20like%20to%20order:%0A%0A✨%20[PRODUCT_NAME]%0A💰%20Price:%20$[PRICE]%0A🔗%20Link:%20[URL]" 
+  target="_blank" 
+  class="whatsapp-button"
+>
+  Order now WhatsApp
+</a>
+                <button class="share-button" onclick="shareMe()">🔗 مشاركة</button>
+            </div>
+
+            <p>تألقي بجاذبية لا تقاوم مع هذا الخاتم الساحر! صُمم بدقة متناهية ليعكس الضوء من كل زاوية، مما يمنحك بريقاً يخطف الأنظار في كل مناسبة.</p>
+        </div>
+    </div>    
+    <h2 class="section-title">منتجات قد تعجبك</h2>
+    
+   <div class="products">
+        <div class="card"><img src="./15.jpg"><div class="card-content">         <h3>خاتم ملكي ذهب 24</h3><div class="price">                                   5000$</div><a href="p1.html" class="button-view">view details</a></div></div>
+        <div class="card"><img src="./16.jpg"><div class="card-content">         <h3>سوار اللوتس الماسي</h3><div class="price">                                 6200$</div><a href="p2.html" class="button-view">view details</a></div></div>
+        <div class="card"><img src="./17.jpg"><div class="card-content">         <h3>قلادة الزمرد النادرة</h3><div class="price">                                4500$</div><a href="p3.html" class="button-view">view details</a></div></div>
+        <div class="card"><img src="./18.jpg"><div class="card-content">         <h3>أقراط كلاسيك</h3><div class="price">                                         3000$</div><a href="p4.html" class="button-view">view details</a></div></div>
+        <div class="card"><img src="./19.jpg"><div class="card-content">         <h3>أقراط كلاسيك</h3><div class="price">                                         3000$</div><a href="p4.html" class="button-view">view details</a></div></div>
+
+      </div>
+</div>
+</div>
+
+<footer>
+    <h3>تواصل معنا - Lotus Gold</h3>
+    <div class="contact-info">
+        📞 01507372490 <br>
+        ✉️ anour5572@gmail.com
+    </div>
+    <div class="social">
+        <a href="https://www.facebook.com/nourahmed011">فيسبوك</a>
+        <a href="https://www.instagram.com/nourahmed011">إنستجرام</a>
+        <a href="https://wa.me/01507372490">واتساب</a>
+        <a href="mailto:anour5572@gmail.com">البريد الإلكتروني</a>
+    </div>
+    <p style="margin-top:25px; font-size:11px; opacity:0.4;">جميع الحقوق محفوظة لـ Lotus Gold © 2024</p>
+</footer>
+
+<script>
+    // تبديل الصور والفيديو
+    function showMedia(type, src, element) {
+        const mainImg = document.getElementById('mainImg');
+        const mainVideo = document.getElementById('mainVideo');
+        const thumbs = document.querySelectorAll('.thumbnail');
+
+        thumbs.forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+
+        if (type === 'img') {
+            mainImg.src = src;
+            mainImg.classList.add('active');
+            mainVideo.classList.remove('active');
+            mainVideo.pause();
+        } else {
+            mainImg.classList.remove('active');
+            mainVideo.classList.add('active');
+            mainVideo.play();
+        }
+    }
+
+    // وظيفة المشاركة
+    function shareMe() {
+        if (navigator.share) {
+            navigator.share({ title: document.title, url: window.location.href });
+        } else {
+            alert("انسخ رابط المنتج: " + window.location.href);
+        }
+    }
+</script>
+
+</body>
+</html>
